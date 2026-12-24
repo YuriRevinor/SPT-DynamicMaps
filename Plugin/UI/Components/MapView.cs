@@ -36,6 +36,7 @@ namespace DynamicMaps.UI.Components
         private float _zoomCurrent = 1f;
         private float _markerScale = 1f;
         private MapMarker _hoveredMarker;
+        private readonly QuestObjectiveTooltip _questTooltip = new();
 
         private readonly List<MapMarker> _markers = [];
         private readonly List<MapLayer> _layers = [];
@@ -75,11 +76,13 @@ namespace DynamicMaps.UI.Components
                 marker = null;
 
             SetHoveredMarker(marker);
+            _questTooltip.Refresh(this, _hoveredMarker, _markers, pointer);
         }
 
         private void OnDisable()
         {
             SetHoveredMarker(null);
+            _questTooltip.Hide();
         }
 
         private void SetHoveredMarker(MapMarker marker)

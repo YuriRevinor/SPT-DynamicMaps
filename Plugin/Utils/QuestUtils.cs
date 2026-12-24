@@ -113,6 +113,7 @@ namespace DynamicMaps.Utils
                          && MathUtils.ApproxEquals(marker.Position.y, position.y)
                          && MathUtils.ApproxEquals(marker.Position.z, position.z))
                         {
+                            QuestObjectiveRules.AddObjective(marker, quest, condition);
                             isDuplicate = true;
                             break;
                         }
@@ -123,7 +124,8 @@ namespace DynamicMaps.Utils
                         continue;
                     }
 
-                    markers.Add(QuestMarkerRules.ApplyColor(player, quest, CreateQuestMapMarkerDef(position, questName)));
+                    var markerDef = QuestMarkerRules.ApplyColor(player, quest, CreateQuestMapMarkerDef(position, questName));
+                    markers.Add(QuestObjectiveRules.AddObjective(markerDef, quest, condition));
                 }
             }
 

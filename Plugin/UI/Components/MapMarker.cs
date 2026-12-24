@@ -85,7 +85,8 @@ namespace DynamicMaps.UI.Components
 
         public event Action<ILayerBound> OnPositionChanged;
 
-        private string Text { get; set; }
+        public string Text { get; private set; }
+        internal IReadOnlyList<string> QuestObjectives { get; private set; } = [];
         public string Category { get; private set; }
         public MapView ContainingMapView { get; set; }
 
@@ -195,6 +196,7 @@ namespace DynamicMaps.UI.Components
             var mapMarker = Create<MapMarker>(parent, def.Text, def.Category, def.ImagePath, def.Color, def.Position, size,
                                               def.Pivot, degreesRotation, scale, def.ShowInRaid, def.Sprite);
             mapMarker.AssociatedItemId = def.AssociatedItemId;
+            mapMarker.QuestObjectives = def.QuestObjectives;
 
             return mapMarker;
         }
@@ -343,6 +345,12 @@ namespace DynamicMaps.UI.Components
             if (CategoryLabelAlphaLayerStatus.ContainsKey(Category))
             {
                 labelAlpha = CategoryLabelAlphaLayerStatus[Category][status];
+            }
+
+            // the tooltip shows the quest name together with the objectives
+            if (_isInFullReveal && Category == QuestObjectiveTooltip.QuestCategory)
+            {
+                labelAlpha = 0f;
             }
 
             Image.color = new Color(Image.color.r, Image.color.g, Image.color.b, imageAlpha);

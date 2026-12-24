@@ -52,6 +52,9 @@ namespace DynamicMaps.Data
         public Color Color { get; set; } = Color.white;
         public Vector2 Pivot { get; set; } = new Vector2(0.5f, 0.5f);
         public string AssociatedItemId { get; set; } = "";
+
+        [JsonIgnore]
+        public List<string> QuestObjectives { get; } = [];
     }
 
     public class MapLabelDef
