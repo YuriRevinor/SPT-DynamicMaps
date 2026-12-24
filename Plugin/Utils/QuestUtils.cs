@@ -98,7 +98,7 @@ namespace DynamicMaps.Utils
             var conditions = GetIncompleteQuestConditions(player, quest);
             foreach (var condition in conditions)
             {
-                var questName = quest.Template?.NameLocaleKey.BsgLocalized();
+                var questName = QuestMarkerRules.GetDisplayName(player, quest);
                 var conditionDescription = condition.id.BsgLocalized();
 
                 var positions = GetPositionsForCondition(condition, questName, conditionDescription);
@@ -262,7 +262,7 @@ namespace DynamicMaps.Utils
                 }
 
                 // filter out completed conditions
-                if (IsConditionCompleted(player, quest, condition))
+                if (IsConditionCompleted(player, quest, condition) || QuestMarkerRules.IsItemObtained(player, quest, condition))
                 {
                     continue;
                 }
