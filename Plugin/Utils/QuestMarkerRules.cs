@@ -142,8 +142,9 @@ namespace DynamicMaps.Utils
                 return false;
             }
 
-            // covers carried items as well as the raid and stash quest item containers
-            var count = findItem.target.Sum(id => inventory.GetAllItemByTemplate(id).Sum(i => i.StackObjectsCount));
+            // in raid the inventory only covers carried items, the quest item stash has to be added
+            var count = findItem.target.Sum(id => inventory.GetAllItemByTemplate(id).Sum(i => i.StackObjectsCount)
+                + QuestStashSnapshot.GetMissingCount(player, id));
             return count > 0 && count >= findItem.value;
         }
 

@@ -83,6 +83,7 @@ namespace DynamicMaps
             new PlayerInventoryThrowItemPatch().Enable();
             new ShowViewButtonPatch().Enable();
             new MenuLoadPatch().Enable();
+            new LocalGameProfilePatch().Enable();
         }
 
         internal void TryAttachToMapScreen(MapScreen mapScreen)
