@@ -123,7 +123,7 @@ namespace DynamicMaps.Utils
                         continue;
                     }
 
-                    markers.Add(CreateQuestMapMarkerDef(position, questName));
+                    markers.Add(QuestMarkerRules.ApplyColor(player, quest, CreateQuestMapMarkerDef(position, questName)));
                 }
             }
 
