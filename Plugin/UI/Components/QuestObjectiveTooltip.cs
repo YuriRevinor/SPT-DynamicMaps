@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using DynamicMaps.DynamicMarkers;
 using DynamicMaps.Utils;
 using TMPro;
 using UnityEngine;
@@ -10,12 +11,12 @@ using UnityEngine.UI;
 namespace DynamicMaps.UI.Components
 {
     /// <summary>
-    /// Lists the objectives of all quest markers under the cursor. Lives next to the map view instead of inside it,
+    /// Lists the details of all quest and high value spot markers under the cursor. Lives next to the map view instead of inside it,
     /// so it neither rotates nor scales with the map.
     /// </summary>
     internal sealed class QuestObjectiveTooltip
     {
-        internal const string QuestCategory = "Quest";
+        private const string QuestCategory = "Quest";
 
         private const float MaxTextWidth = 320f;
         private const float FontSize = 14f;
@@ -28,9 +29,14 @@ namespace DynamicMaps.UI.Components
         private string _text;
         private float _textWidth;
 
+        internal static bool Handles(string category)
+        {
+            return category is QuestCategory or HighValueSpotMarkerProvider.HighValueCategory;
+        }
+
         internal void Refresh(MapView view, MapMarker hovered, IEnumerable<MapMarker> markers, PointerEventData pointer)
         {
-            if (hovered == null || pointer == null || hovered.Category != QuestCategory)
+            if (hovered == null || pointer == null || !Handles(hovered.Category))
             {
                 Hide();
                 return;
@@ -65,7 +71,7 @@ namespace DynamicMaps.UI.Components
         private static string BuildText(MapMarker hovered, IEnumerable<MapMarker> markers, PointerEventData pointer)
         {
             var overlapping = markers.Where(m => m != hovered
-                && m.Category == QuestCategory
+                && Handles(m.Category)
                 && m.gameObject.activeInHierarchy
                 && RectTransformUtility.RectangleContainsScreenPoint(
                     m.GetRectTransform(), pointer.position, pointer.enterEventCamera));

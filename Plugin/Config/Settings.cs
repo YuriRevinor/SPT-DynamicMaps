@@ -61,6 +61,7 @@ namespace DynamicMaps.Config
         public static ConfigEntry<bool> ShowBtrInRaid;
         public static ConfigEntry<bool> ShowAirdropsInRaid;
         public static ConfigEntry<bool> ShowHiddenStashesInRaid;
+        public static ConfigEntry<bool> ShowHighValueSpots;
         public static ConfigEntry<bool> ShowFriendlyCorpsesInRaid;
         public static ConfigEntry<bool> ShowKilledCorpsesInRaid;
         public static ConfigEntry<bool> ShowFriendlyKilledCorpsesInRaid;
@@ -145,6 +146,7 @@ namespace DynamicMaps.Config
         public static ConfigEntry<Color> TransPointColor;
         public static ConfigEntry<Color> SecretPointColor;
         public static ConfigEntry<Color> HiddenStashColor;
+        public static ConfigEntry<Color> HighValueSpotColor;
         
         #endregion
         
@@ -493,6 +495,15 @@ namespace DynamicMaps.Config
                 true,
                 new ConfigDescription(
                     "If hidden stashes should be shown in raid",
+                    null,
+                    new ConfigurationManagerAttributes())));
+
+            ConfigEntries.Add(ShowHighValueSpots = config.Bind(
+                DynamicMarkerTitle,
+                "Show High Value Spots",
+                true,
+                new ConfigDescription(
+                    "If known high value loot spots should be shown, in raid and out of raid. Applies immediately (高价值点位)",
                     null,
                     new ConfigurationManagerAttributes())));
 
@@ -1054,6 +1065,15 @@ namespace DynamicMaps.Config
                 MarkerColors,
                 "Hidden stash marker color",
                 new Color(1f, 0.92f, 0.01f),
+                new ConfigDescription(
+                    "Color of the marker",
+                    null,
+                    new ConfigurationManagerAttributes())));
+
+            ConfigEntries.Add(HighValueSpotColor = config.Bind(
+                MarkerColors,
+                "High value spot marker color",
+                new Color(0.75f, 0.45f, 1f),
                 new ConfigDescription(
                     "Color of the marker",
                     null,

@@ -1111,6 +1111,8 @@ namespace DynamicMaps.UI
             AddRemoveMarkerProvider<LooseLootMarkerProvider>(Settings.ShowWishListItemsInRaid.Value);
             AddRemoveMarkerProvider<ContainerLootMarkerProvider>(Settings.ShowWishListItemsInRaid.Value && Settings.ShowWishListItemsInContainers.Value);
             AddRemoveMarkerProvider<HiddenStashMarkerProvider>(Settings.ShowHiddenStashesInRaid.Value);
+            AddRemoveMarkerProvider<HighValueSpotMarkerProvider>(Settings.ShowHighValueSpots.Value);
+            GetMarkerProvider<HighValueSpotMarkerProvider>()?.RefreshColor();
             AddRemoveMarkerProvider<TransitMarkerProvider>(Settings.ShowTransitPointsInRaid.Value);
             AddRemoveMarkerProvider<SecretMarkerProvider>(Settings.ShowSecretPointsInRaid.Value);
             

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using DynamicMaps.Config;
 using DynamicMaps.Data;
+using DynamicMaps.DynamicMarkers;
 using DynamicMaps.Utils;
 using TMPro;
 using UnityEngine;
@@ -38,6 +39,12 @@ namespace DynamicMaps.UI.Components
                     {LayerStatus.FullReveal, 1.0f},
                 }},
                 {"Quest", new Dictionary<LayerStatus, float> {
+                    {LayerStatus.Hidden, 0.50f},
+                    {LayerStatus.Underneath, 0.75f},
+                    {LayerStatus.OnTop, 1.0f},
+                    {LayerStatus.FullReveal, 1.0f},
+                }},
+                {HighValueSpotMarkerProvider.HighValueCategory, new Dictionary<LayerStatus, float> {
                     {LayerStatus.Hidden, 0.50f},
                     {LayerStatus.Underneath, 0.75f},
                     {LayerStatus.OnTop, 1.0f},
@@ -347,8 +354,8 @@ namespace DynamicMaps.UI.Components
                 labelAlpha = CategoryLabelAlphaLayerStatus[Category][status];
             }
 
-            // the tooltip shows the quest name together with the objectives
-            if (_isInFullReveal && Category == QuestObjectiveTooltip.QuestCategory)
+            // the tooltip shows the marker name together with its details
+            if (_isInFullReveal && QuestObjectiveTooltip.Handles(Category))
             {
                 labelAlpha = 0f;
             }
